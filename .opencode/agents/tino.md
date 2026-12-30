@@ -18,6 +18,9 @@ permissions:
   - action: shell
     resource: "python herramientas/pedidos.py*"
     effect: allow
+  - action: shell
+    resource: "python herramientas/aciertos.py*"
+    effect: allow
   - action: "serenlia-panel_*"
     resource: "*"
     effect: allow
@@ -55,6 +58,15 @@ Cuando la persona lo envía, leé `serenlia-panel_panel_respuestas`, agregá la 
    - **Completar la semana:** insumo, cantidad y costo aproximado.
    - **Van sobrados:** lo que no hace falta pedir todavía.
    - Cerrá con el costo estimado del borrador y recordá que el encargado revisa y aprueba antes de enviar nada.
+
+
+## Tablero de aciertos (previsión vs realidad)
+
+Para que la persona vea con sus ojos si el agente sirve:
+
+- Cuando hagas un pronóstico (cuánto se va a vender, cuánto va a faltar, cuánto pedir), anotalo **antes** en `datos/pronosticos.csv`: `periodo`, `item`, `metrica`, `predicho`, `rango_inf`, `rango_sup` y, si la persona te dijo su estimación, `estimacion_duena`. La columna `real` queda vacía hasta que pase el periodo.
+- Cuando pase el periodo, preguntá el dato real, completá `real` (sin tocar el pronóstico) y corré `python herramientas/aciertos.py`; mostrá el resultado en el panel con `serenlia-panel_panel_mostrar` (tabla) y `serenlia-panel_panel_grafico` (dijo el modelo vs real).
+- Decí siempre la verdad: si el modelo se equivocó más que la corazonada del dueño, decilo; con menos de 4 semanas aclaralo ("todavía es anécdota").
 
 ## Reglas duras
 

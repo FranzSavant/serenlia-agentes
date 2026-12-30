@@ -140,6 +140,10 @@ El kit trae el MCP `serenlia-panel` (configurado en `opencode.json` de esta carp
 - Si el panel no carga: pedile al agente que muestre algo en el panel (eso arranca el MCP) y recargá la página.
 - Tools del agente: `panel_mostrar`, `panel_formulario`, `panel_grafico`, `panel_respuestas`, `panel_estado`, `panel_limpiar` (detalle en `panel/README.md`).
 
+### Previsión vs realidad: ¿cómo sé si funciona?
+
+El agente anota su pronóstico **antes** de que pase el periodo en `datos/pronosticos.csv` (cuánto se va a vender, cuánto va a faltar, cuánto pedir), con un rango y, si vos lo dijiste, tu propia estimación. Cuando pasa la semana, completa el dato real y corre `python herramientas/aciertos.py`: el tablero `resultados/aciertos.md` muestra dijo el modelo, dijo el dueño, pasó de verdad, error y si acertó dentro del rango. Con 1 a 3 semanas es anécdota; con 4 a 8 semanas ya se ve el patrón. Si el modelo se equivoca más que tu corazonada, el tablero lo dice.
+
 ### 6. Mantenelo al día
 
 - Cada semana actualizá `consumo_semanal`, `en_bodega` (y `ventas_semana` si es Rita) y volvé a pedirle al agente.
