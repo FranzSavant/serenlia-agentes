@@ -138,7 +138,8 @@ python herramientas/produccion.py
 El kit trae el MCP `serenlia-panel` (configurado en `opencode.json` de esta carpeta). Levanta un panel web en **http://127.0.0.1:8765/** que se abre en el **panel de navegador de OpenChamber** (botón del globo, arriba a la derecha; o "Move panel to → right" si querés fijarlo a la derecha). El agente pinta ahí el formulario de datos y los gráficos, y las respuestas que enviás en el panel le vuelven al agente.
 
 - Si el panel no carga: pedile al agente que muestre algo en el panel (eso arranca el MCP) y recargá la página.
-- Tools del agente: `panel_mostrar`, `panel_formulario`, `panel_grafico`, `panel_respuestas`, `panel_estado`, `panel_limpiar` (detalle en `panel/README.md`).
+- Tools del agente: `panel_mostrar`, `panel_formulario`, `panel_grafico`, `panel_respuestas`, `panel_estado`, `panel_tema`, `panel_limpiar` (detalle en `panel/README.md`).
+- **El panel es la plataforma que se puede personalizar** (colores con `panel_tema`, tipo de reporte mensual, disposición); OpenChamber es el chat y no se modifica (su tema se cambia en Configuración → Apariencia).
 
 ### Previsión vs realidad: ¿cómo sé si funciona?
 

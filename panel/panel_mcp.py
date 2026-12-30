@@ -37,6 +37,7 @@ STATE = {
     "boton": "Enviar",
     "chart": None,
     "respuestas": [],
+    "tema": {},
     "v": 0,
 }
 
@@ -133,6 +134,10 @@ async function poll(){
   try {
     const r = await fetch('/state?ts=' + Date.now()); const st = await r.json();
     document.getElementById('live').textContent = 'conectado';
+    if (st.tema) {
+      const map = {primario: '--green', acento: '--lime', fondo: '--paper', tinta: '--ink', tarjeta: '--card'};
+      Object.keys(map).forEach(k => { if (st.tema[k]) document.documentElement.style.setProperty(map[k], st.tema[k]); });
+    }
     if (st.v !== last) { last = st.v; render(st); }
   } catch (e) { document.getElementById('live').textContent = 'sin conexion'; }
 }
@@ -240,6 +245,17 @@ TOOLS = [
         "inputSchema": {"type": "object", "properties": {}}
     },
     {
+        "name": "panel_tema",
+        "description": "Cambia los colores del panel (la plataforma del cliente, no OpenChamber): primario, acento, fondo, tinta, tarjeta. Persiste hasta nuevo aviso.",
+        "inputSchema": {"type": "object", "properties": {
+            "primario": {"type": "string", "description": "Color principal (hex), ej. #1f5f4b"},
+            "acento": {"type": "string", "description": "Color de acento (hex), ej. #c9ff5e"},
+            "fondo": {"type": "string", "description": "Color de fondo (hex)"},
+            "tinta": {"type": "string", "description": "Color de texto (hex)"},
+            "tarjeta": {"type": "string", "description": "Color de tarjetas (hex)"}
+        }}
+    },
+    {
         "name": "panel_limpiar",
         "description": "Limpia el panel.",
         "inputSchema": {"type": "object", "properties": {}}
@@ -267,6 +283,13 @@ def tool_call(name, args):
         if name == "panel_estado":
             st = {"kind": STATE["kind"], "titulo": STATE["titulo"], "respuestas": len(STATE["respuestas"])}
             return {"content": [{"type": "text", "text": json.dumps(st, ensure_ascii=False)}]}
+        if name == "panel_tema":
+            tema = STATE.setdefault("tema", {})
+            for k in ("primario", "acento", "fondo", "tinta", "tarjeta"):
+                if args.get(k):
+                    tema[k] = str(args[k])
+            STATE["v"] = STATE["v"] + 1
+            return {"content": [{"type": "text", "text": "Tema del panel actualizado: " + json.dumps(tema, ensure_ascii=False)}]}
         if name == "panel_limpiar":
             STATE.update(kind="empty", titulo="Panel de Serenlia", html="", fields=[], chart=None, respuestas=[], v=STATE["v"] + 1)
             return {"content": [{"type": "text", "text": "Panel limpio."}]}

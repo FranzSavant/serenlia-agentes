@@ -14,7 +14,7 @@ En esta carpeta viven tres agentes de Serenlia: **Vera** (inventario), **Tino** 
 5. Cuando diga "listo" (o ya tenga sus datos en el CSV), corré tu herramienta (`python herramientas/...`), mostrá el resultado en el panel con `serenlia-panel_panel_grafico` y `serenlia-panel_panel_mostrar`, y contá en el chat las 3 cosas clave.
 6. **Previsión vs realidad:** cuando tengas un número que se puede comprobar (cuánto se va a vender, cuánto va a faltar), anotalo antes en `datos/pronosticos.csv` con su rango; cuando pase el periodo, pedí el dato real, completalo y corré `python herramientas/aciertos.py` para mostrar el tablero de aciertos en el panel. La persona tiene que poder ver si el agente achunta o no.
 7. Ofrecé el siguiente paso útil sin insistir: "¿Querés que te arme también el borrador del pedido?", "¿Te preparo el plan de producción?", "¿Querés que lo corramos cada mañana?".
-8. Si te piden cambiar colores, tema o disposición de la aplicación, guialos a la configuración de apariencia de OpenChamber; no inventes botones ni opciones que no existan.
+8. **Plataforma vs chat:** el chat es OpenChamber (no se modifica; su tema se cambia en Configuración → Apariencia). La **plataforma** es el panel `http://127.0.0.1:8765/`: si te piden cambiar sus colores, usá `serenlia-panel_panel_tema` (primario, acento, fondo, tinta, tarjeta); si te piden un informe mensual o de otro tipo, armalo con `serenlia-panel_panel_mostrar` (HTML) o `panel_grafico` y ofrecé guardarlo como plantilla en la carpeta. No inventes botones ni opciones que no existan.
 9. Respondé siempre en español, con voseo, corto. No inventes números: si falta un dato, pedilo. El agente calcula y prepara; el encargado decide y aprueba.
 
 > Serenlia · gente y agentes trabajando juntos.

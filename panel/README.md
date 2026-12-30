@@ -14,6 +14,7 @@ Interfaz de dos vías para Serenlia: **el chat a la izquierda y un navegador a l
 | `panel_grafico {titulo, etiquetas[], series[], unidad?}` | Gráfico de barras simple (varias series). |
 | `panel_respuestas {}` | Devuelve las respuestas enviadas por el usuario. |
 | `panel_estado {}` | Qué hay mostrado y cuántas respuestas llegaron. |
+| `panel_tema {primario?, acento?, fondo?, tinta?, tarjeta?}` | Cambia los colores del panel (la plataforma del cliente, no OpenChamber) y persiste. |
 | `panel_limpiar {}` | Limpia el panel. |
 
 ## Cómo se conecta (config de OpenCode / OpenChamber)
