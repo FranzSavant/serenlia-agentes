@@ -56,7 +56,7 @@ PANEL_PAGE = r"""<!doctype html>
   .card{background:var(--card);border:1.5px solid var(--ink);box-shadow:6px 7px 0 var(--ink);padding:22px 22px 24px}
   form .f{margin-bottom:14px} form label{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
   form input,form textarea,form select{width:100%;padding:11px 12px;border:1.5px solid var(--ink);background:var(--paper);font:16px/1.3 var(--sans);color:var(--ink)}
-  form textarea{min-height:80px} form .chips{display:flex;flex-wrap:wrap;gap:8px}
+  form textarea{min-height:80px} .help{font-size:13px;line-height:1.35;color:var(--muted);margin:2px 0 6px} form .chips{display:flex;flex-wrap:wrap;gap:8px}
   form .chip{display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--ink);padding:8px 13px;cursor:pointer;background:var(--paper);font-size:15px}
   form .chip input{width:auto;margin:0}
   button{font-family:var(--mono);font-size:13px;letter-spacing:.05em;text-transform:uppercase;padding:14px 20px;border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer}
@@ -89,6 +89,7 @@ function render(st){
     let h = '<form id="pf" class="card">';
     (st.fields || []).forEach(f => {
       h += '<div class="f"><label>' + esc(f.etiqueta || f.id) + '</label>';
+      if (f.ayuda) h += '<div class="help">' + esc(f.ayuda) + '</div>';
       if (f.tipo === 'opcion') {
         h += '<div class="chips">' + (f.opciones || []).map((o, i) => '<label class="chip"><input type="radio" name="' + esc(f.id) + '" value="' + esc(o) + '"' + (i === 0 ? ' checked' : '') + '>' + esc(o) + '</label>').join('') + '</div>';
       } else if (f.tipo === 'textarea') {
@@ -210,7 +211,8 @@ TOOLS = [
                 "id": {"type": "string"}, "etiqueta": {"type": "string"},
                 "tipo": {"type": "string", "enum": ["texto", "numero", "fecha", "opcion", "textarea"]},
                 "opciones": {"type": "array", "items": {"type": "string"}},
-                "placeholder": {"type": "string"}
+                "placeholder": {"type": "string"},
+                "ayuda": {"type": "string", "description": "Por que se pide este dato y que gana la persona (se muestra debajo de la etiqueta)"}
             }, "required": ["id", "etiqueta", "tipo"]}},
             "boton": {"type": "string"}
         }, "required": ["titulo", "campos"]}
