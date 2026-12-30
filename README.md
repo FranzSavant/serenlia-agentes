@@ -133,6 +133,13 @@ python herramientas/pedidos.py
 python herramientas/produccion.py
 ```
 
+### Panel al lado del chat (interfaz de dos vías)
+
+El kit trae el MCP `serenlia-panel` (configurado en `opencode.json` de esta carpeta). Levanta un panel web en **http://127.0.0.1:8765/** que se abre en el **panel de navegador de OpenChamber** (botón del globo, arriba a la derecha; o "Move panel to → right" si querés fijarlo a la derecha). El agente pinta ahí el formulario de datos y los gráficos, y las respuestas que enviás en el panel le vuelven al agente.
+
+- Si el panel no carga: pedile al agente que muestre algo en el panel (eso arranca el MCP) y recargá la página.
+- Tools del agente: `panel_mostrar`, `panel_formulario`, `panel_grafico`, `panel_respuestas`, `panel_estado`, `panel_limpiar` (detalle en `panel/README.md`).
+
 ### 6. Mantenelo al día
 
 - Cada semana actualizá `consumo_semanal`, `en_bodega` (y `ventas_semana` si es Rita) y volvé a pedirle al agente.
