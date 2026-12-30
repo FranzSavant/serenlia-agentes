@@ -1,0 +1,9 @@
+insumo,unidad,consumo_semanal,en_bodega,dias_reposicion,vida_util_dias,costo_unidad
+Carne de res,lb,600,120,3,5,4.00
+Pollo,lb,250,100,2,3,2.50
+Cerdo,lb,100,30,4,4,3.20
+Queso,lb,60,20,3,14,3.80
+Tortillas,unidad,500,300,2,5,0.12
+Verduras,lb,120,80,1,2,1.20
+Aceite,gal,8,5,3,90,9.00
+Chicharrón,lb,40,35,4,30,3.50
